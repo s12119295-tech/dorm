@@ -862,6 +862,51 @@
     }
   }
 
+  /* ---------- Nexus loader ---------- */
+  :root { --ink: currentColor; }
+  .ld-dual { position: relative; width: 52px; height: 52px; }
+  .ld-wrap .ld-dual { color: var(--brand, #8a6d3b); }
+  .ld-dual::before, .ld-dual::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid transparent;
+  }
+  .ld-dual::before {
+    inset: 0;
+    border-top-color: var(--ink);
+    border-bottom-color: var(--ink);
+    animation: spin 1.2s linear infinite;
+  }
+  .ld-dual::after {
+    inset: 10px;
+    border-left-color: color-mix(in srgb, var(--ink) 45%, transparent);
+    border-right-color: color-mix(in srgb, var(--ink) 45%, transparent);
+    animation: spin 0.8s linear infinite reverse;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .ld-dual.ld-sm { width: 18px; height: 18px; }
+  .ld-dual.ld-sm::after { inset: 4px; border-width: 2px; }
+  .ld-dual.ld-sm::before { border-width: 2px; }
+
+  .ld-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 0;
+  }
+  .btn .ld-dual.ld-sm {
+    display: inline-block;
+    vertical-align: middle;
+    margin-inline-end: 8px;
+    color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ld-dual::before, .ld-dual::after { animation: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       animation: none !important;
@@ -1219,6 +1264,13 @@
       el.className = "msg error show";
     }
 
+    function formatLastLogin(iso) {
+      try {
+        const d = new Date(iso);
+        return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeStyle: 'short' }).format(d);
+      } catch (e) { return iso; }
+    }
+
     function esc(s) {
       return (s ?? "").toString().replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
         "'": '&#39;' } [m]));
@@ -1256,7 +1308,7 @@
       if (!username || !password) { showMsg("loginMsg", "نام کاربری و رمز عبور را وارد کنید."); return; }
       const btn = document.getElementById("loginBtn");
       btn.disabled = true;
-      btn.textContent = "در حال ورود...";
+      btn.innerHTML = '<span class="ld-dual ld-sm"></span>در حال ورود...';
       try {
         const data = await callRpc("rpc_login", { p_username: username, p_password: password });
         saveSession(data);
@@ -1329,7 +1381,7 @@
     async function loadStudents(search = "") {
       const wrap = document.getElementById("listWrap");
       wrap.innerHTML =
-        `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
+        `<div class="ld-wrap"><div class="ld-dual"></div></div>`;
       try {
         students = await callRpc("rpc_list_students", { p_token: session.token, p_search: search || null });
         sortStudentsByFingerprint();
@@ -1454,7 +1506,7 @@
       const btn = document.getElementById("exportWordBtn");
       const orig = btn.textContent;
       btn.disabled = true;
-      btn.textContent = "در حال ساخت...";
+      btn.innerHTML = '<span class="ld-dual ld-sm"></span>در حال ساخت...';
       try {
         const rows = exportRows();
         const headers = ["عکس", ...Object.keys(rows[0])];
@@ -1525,7 +1577,7 @@
       const btn = document.getElementById("exportPdfBtn");
       btn.disabled = true;
       const orig = btn.textContent;
-      btn.textContent = "در حال ساخت...";
+      btn.innerHTML = '<span class="ld-dual ld-sm"></span>در حال ساخت...';
       try {
         const rows = exportRows();
         const headers = ["عکس", ...Object.keys(rows[0])];
@@ -1901,7 +1953,7 @@
       const btn = document.getElementById("saveBtn");
       const btnOrigText = btn.textContent;
       btn.disabled = true;
-      btn.textContent = "در حال ذخیره...";
+      btn.innerHTML = '<span class="ld-dual ld-sm"></span>در حال ذخیره...';
       try {
         if (editingId) {
           await callRpc("rpc_update_student", { p_token: session.token, p_id: editingId, p_data: payload });
@@ -1940,7 +1992,7 @@
     async function loadAdmins() {
       if (!session.admin.is_super) return;
       const wrap = document.getElementById("adminsListWrap");
-      wrap.innerHTML = `<div class="skeleton" style="height:60px"></div>`;
+      wrap.innerHTML = `<div class="ld-wrap"><div class="ld-dual"></div></div>`;
       try {
         admins = await callRpc("rpc_list_admins", { p_token: session.token }) || [];
         renderAdmins(admins);
@@ -1957,6 +2009,7 @@
           <div class="info">
             <b>${esc(a.full_name)} ${a.is_super ? '<span class="super-tag">سوپر ادمین</span>' : ''}</b>
             <span dir="ltr">@${esc(a.username)}</span>
+            <span class="last-login">${a.last_login ? 'آخرین ورود: ' + formatLastLogin(a.last_login) : 'هنوز وارد نشده'}</span>
           </div>
           <div style="display:flex;gap:6px">
             <button class="btn btn-ghost btn-sm" onclick="startEditAdmin('${a.id}')">ویرایش</button>
@@ -2140,7 +2193,7 @@
     async function loadNotifRecipients() {
       if (!session.admin.is_super) return;
       const wrap = document.getElementById("n_recipients");
-      wrap.innerHTML = `<div class="skeleton"></div>`;
+      wrap.innerHTML = `<div class="ld-wrap"><div class="ld-dual"></div></div>`;
       try {
         notifRecipients = (await callRpc("rpc_list_admins", { p_token: session.token }) || [])
           .filter(a => a.id !== session.admin.id);
@@ -2173,7 +2226,7 @@
       const btn = document.getElementById("sendNotifBtn");
       btn.disabled = true;
       const orig = btn.textContent;
-      btn.textContent = "در حال ارسال...";
+      btn.innerHTML = '<span class="ld-dual ld-sm"></span>در حال ارسال...';
       try {
         await callRpc("rpc_send_notification", {
           p_token: session.token, p_admin_ids: ids, p_title: title, p_message: message
@@ -2194,7 +2247,7 @@
 
     async function loadNotifications() {
       const wrap = document.getElementById("notifsListWrap");
-      wrap.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`;
+      wrap.innerHTML = `<div class="ld-wrap"><div class="ld-dual"></div></div>`;
       try {
         notifications = await callRpc("rpc_list_notifications", { p_token: session.token }) || [];
         renderNotifications();
@@ -2268,7 +2321,7 @@
       const btn = document.getElementById("sendTicketBtn");
       btn.disabled = true;
       const orig = btn.textContent;
-      btn.textContent = "در حال ارسال...";
+      btn.innerHTML = '<span class="ld-dual ld-sm"></span>در حال ارسال...';
       try {
         await callRpc("rpc_create_ticket", { p_token: session.token, p_subject: subject, p_message: message });
         document.getElementById("t_subject").value = "";
@@ -2286,7 +2339,7 @@
     async function loadTickets() {
       document.getElementById("ticketsListTitle").textContent = session.admin.is_super ? "همه‌ی تیکت‌ها" : "تیکت‌های من";
       const wrap = document.getElementById("ticketsListWrap");
-      wrap.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div>`;
+      wrap.innerHTML = `<div class="ld-wrap"><div class="ld-dual"></div></div>`;
       try {
         tickets = await callRpc("rpc_list_tickets", { p_token: session.token }) || [];
         renderTickets();
@@ -2330,7 +2383,7 @@
       document.querySelectorAll(".ticket-thread").forEach(b => b.style.display = "none");
       openThreadId = id;
       box.style.display = "block";
-      box.innerHTML = `<div class="skeleton"></div>`;
+      box.innerHTML = `<div class="ld-wrap"><div class="ld-dual"></div></div>`;
       try {
         const thread = await callRpc("rpc_get_ticket_thread", { p_token: session.token, p_ticket_id: id });
         const msgsHtml = thread.messages.map(m => `
