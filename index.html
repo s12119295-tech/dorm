@@ -913,6 +913,149 @@
       transition: none !important
     }
   }
+
+  /* ---------- temp traffic card ---------- */
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 15px;
+    color: var(--ink);
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(201, 161, 91, .18);
+  }
+  .cc-prev {
+    position: relative;
+    width: 100%;
+    direction: ltr;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    background: #e9e3d3;
+  }
+  .cc-cap {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--teal-deep);
+    margin: 14px 2px 8px;
+  }
+  .cc {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 856px;
+    height: 540px;
+    transform-origin: 0 0;
+    direction: rtl;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #FFFCF5;
+    font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+    color: #1C2321;
+  }
+  .cc.sq { border-radius: 0 }
+  .cc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C9A15B' stroke-width='1'%3E%3Cpath d='M60 5 L96 30 L96 90 L60 115 L24 90 L24 30 Z'/%3E%3Cpath d='M60 5 L60 115 M24 30 L96 90 M96 30 L24 90'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 140px 140px;
+  }
+  .cc-head {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 126px;
+    background: linear-gradient(155deg, #155050, #0F3A3A);
+    border-bottom: 6px solid #C9A15B;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 44px;
+  }
+  .cc-mark { width: 62px; height: 62px; flex: none }
+  .cc-mark path { fill: #E4C98A }
+  .cc-ht { color: #fff; font-size: 31px; font-weight: 800; line-height: 1.4; white-space: nowrap }
+  .cc-badge {
+    margin-inline-start: auto;
+    flex: none;
+    background: linear-gradient(160deg, #E4C98A, #C9A15B);
+    color: #0F3A3A;
+    font-size: 26px;
+    font-weight: 800;
+    padding: 8px 26px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    line-height: 1.5;
+  }
+  .cc-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    background: #0F3A3A;
+  }
+  .cc-rows { position: absolute; right: 44px; top: 160px; width: 530px }
+  .cc-row { display: flex; align-items: flex-end; gap: 14px; height: 84px }
+  .cc-l { flex: none; width: 178px; white-space: nowrap; font-size: 20px; font-weight: 600; color: #5B6560; padding-bottom: 8px; line-height: 1.5 }
+  .cc-v {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.6;
+    border-bottom: 2px dotted #C9A15B;
+    padding: 0 6px 2px;
+  }
+  .cc-v.ltr { direction: ltr; text-align: right }
+  .cc-stamp {
+    position: absolute;
+    left: 40px;
+    top: 170px;
+    width: 240px;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cc-stamp img { max-width: 100%; max-height: 100%; object-fit: contain }
+  .cc-stamp-ph {
+    width: 200px;
+    height: 200px;
+    border: 3px dashed #C9A15B;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b29552;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .cc-block { position: absolute; right: 44px; left: 44px }
+  .cc-block .cc-l { width: auto; padding: 0 0 6px }
+  .cc-addr {
+    height: 196px;
+    overflow: hidden;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.9;
+    border-bottom: 2px dotted #C9A15B;
+    padding: 0 6px;
+  }
 </style>
 </head>
 <body>
@@ -964,6 +1107,7 @@
       <nav class="tabs" id="tabs">
         <button data-tab="list" class="active">فهرست ساکنان</button>
         <button data-tab="add">افزودن فرد جدید</button>
+        <button data-tab="card">کارت تردد موقت</button>
         <button data-tab="admins" id="tabAdmins" style="display:none">مدیریت ادمین‌ها</button>
         <button data-tab="notifs" id="tabNotifs">اعلان‌ها <span id="notifBadge" style="display:none;background:var(--danger);color:#fff;border-radius:999px;font-size:10px;padding:1px 6px;margin-inline-start:4px">0</span></button>
         <button data-tab="tickets" id="tabTickets">تیکت‌ها <span id="ticketBadge" style="display:none;background:var(--danger);color:#fff;border-radius:999px;font-size:10px;padding:1px 6px;margin-inline-start:4px">0</span></button>
@@ -1168,6 +1312,78 @@
           </button>
         </div>
         <div id="ticketsListWrap"></div>
+      </section>
+
+      <!-- ---- TEMP TRAFFIC CARD ---- -->
+      <section class="section" id="sec-card">
+        <div class="form-card" style="margin-bottom:16px">
+          <h2>ساخت کارت تردد موقت</h2>
+          <p class="hint">اطلاعات را وارد کنید؛ پیش‌نمایش کارت همزمان ساخته می‌شود.</p>
+
+          <div class="items-legend"><span>روی کارت</span><span class="rule"></span></div>
+          <div class="grid2">
+            <div class="field">
+              <label>نام و نام خانوادگی</label>
+              <input id="cc_name" type="text" autocomplete="off">
+            </div>
+            <div class="field">
+              <label>نام پدر</label>
+              <input id="cc_father" type="text" autocomplete="off">
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>کد شناسایی</label>
+              <input id="cc_code" type="text" inputmode="numeric" autocomplete="off">
+            </div>
+            <div class="field">
+              <label>موبایل</label>
+              <input id="cc_mobile" type="tel" inputmode="numeric" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>مهر خوابگاه</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost btn-sm" id="cc_stampBtn">انتخاب عکس مهر</button>
+              <button type="button" class="btn btn-danger btn-sm" id="cc_stampDel" style="display:none">حذف مهر</button>
+            </div>
+            <input type="file" id="cc_stampFile" accept="image/png,image/jpeg,image/webp" style="display:none">
+            <label style="display:flex;align-items:center;gap:8px;margin:10px 0 0;font-weight:500;cursor:pointer">
+              <input type="checkbox" id="cc_rmbg" checked style="width:auto"> حذف پس‌زمینه سفید مهر
+            </label>
+            <label style="margin-top:10px">اندازه مهر</label>
+            <input id="cc_stampSize" type="range" min="100" max="240" value="210" style="padding:0;border:none;box-shadow:none">
+          </div>
+
+          <div class="items-legend"><span>پشت کارت</span><span class="rule"></span></div>
+          <div class="field">
+            <label>آدرس</label>
+            <textarea id="cc_addr" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label>تلفن ثابت</label>
+            <input id="cc_phone" type="tel" inputmode="numeric" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label>قالب فایل PDF</label>
+            <select id="cc_layout">
+              <option value="a4">یک صفحه A4 (روی و پشت کارت زیر هم)</option>
+              <option value="card">اندازه کارت (دو صفحه: رو و پشت)</option>
+            </select>
+          </div>
+
+          <div class="form-actions" style="display:flex;gap:8px">
+            <button class="btn btn-primary" style="flex:2" id="cc_pdfBtn">⬇️ دریافت PDF کارت</button>
+            <button class="btn btn-ghost" style="flex:1" id="cc_clearBtn">پاک کردن</button>
+          </div>
+        </div>
+
+        <div class="cc-cap">روی کارت</div>
+        <div class="cc-prev" id="cc_prevFront"></div>
+        <div class="cc-cap">پشت کارت</div>
+        <div class="cc-prev" id="cc_prevBack"></div>
       </section>
     </main>
   </div>
@@ -2447,6 +2663,239 @@
     }
 
     document.getElementById("refreshTicketsBtn").addEventListener("click", loadTickets);
+
+    /* ========================= کارت تردد موقت ========================= */
+    (function () {
+      const CW = 856, CH = 540, CARD_W = 85.6, CARD_H = 53.98;
+      const KEY = "dorm_card_cfg";
+      const $ = id => document.getElementById(id);
+      let cfg = { address: "", phone: "", stamp: "", removeBg: true, stampSize: 210, layout: "a4" };
+      try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+      let stampImg = "";
+
+      const MARK = '<svg class="cc-mark" viewBox="0 0 100 100"><path d="M50 4 L79 25 L90 58 L67 84 L33 84 L10 58 L21 25 Z"/></svg>';
+      const toFa = v => String(v || "")
+        .replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d])
+        .replace(/[٠-٩]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d.charCodeAt(0) - 1632]);
+
+      function saveCfg() {
+        try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) { /* quota */ }
+      }
+
+      function loadImg(src) {
+        return new Promise((res, rej) => {
+          const i = new Image();
+          i.onload = () => res(i);
+          i.onerror = rej;
+          i.src = src;
+        });
+      }
+
+      async function buildStamp() {
+        if (!cfg.stamp) { stampImg = ""; return; }
+        if (!cfg.removeBg) { stampImg = cfg.stamp; return; }
+        const img = await loadImg(cfg.stamp);
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const x = c.getContext("2d");
+        x.drawImage(img, 0, 0);
+        const id = x.getImageData(0, 0, c.width, c.height), p = id.data;
+        for (let i = 0; i < p.length; i += 4) {
+          const m = Math.min(p[i], p[i + 1], p[i + 2]);
+          const a = m >= 235 ? 0 : (m <= 190 ? 255 : Math.round((235 - m) / 45 * 255));
+          p[i + 3] = Math.min(p[i + 3], a);
+        }
+        x.putImageData(id, 0, 0);
+        stampImg = c.toDataURL("image/png");
+      }
+
+      function data() {
+        return {
+          name: $("cc_name").value.trim(),
+          father: $("cc_father").value.trim(),
+          code: toFa($("cc_code").value.trim()),
+          mobile: toFa($("cc_mobile").value.trim()),
+          address: $("cc_addr").value.trim(),
+          phone: toFa($("cc_phone").value.trim()),
+        };
+      }
+
+      function head(pdf) {
+        return `<div class="cc-head">${MARK}<div class="cc-ht">خوابگاه مدرسه آیت‌الله خویی</div><div class="cc-badge">کارت تردد موقت</div></div><div class="cc-foot"></div>`;
+      }
+
+      function row(label, val, ltr) {
+        return `<div class="cc-row"><span class="cc-l">${label}</span><span class="cc-v${ltr ? " ltr" : ""}">${val ? esc(val) : "&nbsp;"}</span></div>`;
+      }
+
+      function frontHtml(d, pdf) {
+        const stamp = stampImg
+          ? `<img src="${stampImg}" style="width:${cfg.stampSize}px">`
+          : (pdf ? "" : `<div class="cc-stamp-ph">جای مهر</div>`);
+        return `<div class="cc${pdf ? " sq" : ""}">${head()}
+          <div class="cc-rows">
+            ${row("نام و نام خانوادگی", d.name)}
+            ${row("نام پدر", d.father)}
+            ${row("کد شناسایی", d.code, true)}
+            ${row("موبایل", d.mobile, true)}
+          </div>
+          <div class="cc-stamp">${stamp}</div>
+        </div>`;
+      }
+
+      function backHtml(d, pdf) {
+        return `<div class="cc${pdf ? " sq" : ""}">${head()}
+          <div class="cc-block" style="top:150px">
+            <div class="cc-l">آدرس</div>
+            <div class="cc-addr">${d.address ? esc(d.address).replace(/\n/g, "<br>") : "&nbsp;"}</div>
+          </div>
+          <div class="cc-block" style="top:398px">
+            <div class="cc-row">${`<span class="cc-l">تلفن ثابت</span><span class="cc-v ltr">${d.phone ? esc(d.phone) : "&nbsp;"}</span>`}</div>
+          </div>
+        </div>`;
+      }
+
+      function fit(root) {
+        root.querySelectorAll(".cc-v").forEach(el => {
+          let fs = 32; el.style.fontSize = fs + "px";
+          while (el.scrollWidth > el.clientWidth + 1 && fs > 14) { fs--; el.style.fontSize = fs + "px"; }
+        });
+        root.querySelectorAll(".cc-addr").forEach(el => {
+          let fs = 28; el.style.fontSize = fs + "px";
+          while (el.scrollHeight > el.clientHeight + 1 && fs > 12) { fs--; el.style.fontSize = fs + "px"; }
+        });
+      }
+
+      function scalePrev() {
+        ["cc_prevFront", "cc_prevBack"].forEach(id => {
+          const w = $(id), c = w.firstElementChild;
+          if (!c || !w.clientWidth) return;
+          const k = w.clientWidth / CW;
+          c.style.transform = `scale(${k})`;
+          w.style.height = (CH * k) + "px";
+        });
+      }
+
+      function render() {
+        const d = data();
+        const f = $("cc_prevFront"), b = $("cc_prevBack");
+        f.innerHTML = frontHtml(d, false);
+        b.innerHTML = backHtml(d, false);
+        scalePrev();
+        fit(f); fit(b);
+      }
+
+      function syncStampUi() {
+        $("cc_stampDel").style.display = cfg.stamp ? "" : "none";
+        $("cc_stampBtn").textContent = cfg.stamp ? "تغییر عکس مهر" : "انتخاب عکس مهر";
+      }
+
+      async function refreshStamp() {
+        try { await buildStamp(); } catch (e) { stampImg = ""; }
+        syncStampUi();
+        render();
+      }
+
+      // restore saved back-of-card values and stamp settings
+      $("cc_addr").value = cfg.address;
+      $("cc_phone").value = cfg.phone;
+      $("cc_rmbg").checked = !!cfg.removeBg;
+      $("cc_stampSize").value = cfg.stampSize;
+      $("cc_layout").value = cfg.layout;
+
+      ["cc_name", "cc_father", "cc_code", "cc_mobile"].forEach(id => $(id).addEventListener("input", render));
+      ["cc_addr", "cc_phone"].forEach(id => $(id).addEventListener("input", () => {
+        cfg.address = $("cc_addr").value; cfg.phone = $("cc_phone").value; saveCfg(); render();
+      }));
+      $("cc_stampSize").addEventListener("input", () => { cfg.stampSize = +$("cc_stampSize").value; saveCfg(); render(); });
+      $("cc_layout").addEventListener("change", () => { cfg.layout = $("cc_layout").value; saveCfg(); });
+      $("cc_rmbg").addEventListener("change", () => { cfg.removeBg = $("cc_rmbg").checked; saveCfg(); refreshStamp(); });
+
+      $("cc_stampBtn").addEventListener("click", () => $("cc_stampFile").click());
+      $("cc_stampDel").addEventListener("click", () => { cfg.stamp = ""; saveCfg(); refreshStamp(); });
+      $("cc_stampFile").addEventListener("change", async e => {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        try {
+          const url = URL.createObjectURL(file);
+          const img = await loadImg(url);
+          const max = 700, k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          cfg.stamp = c.toDataURL("image/png");
+          saveCfg();
+          await refreshStamp();
+        } catch (err) {
+          toast("خواندن عکس مهر ممکن نشد", true);
+        }
+      });
+
+      $("cc_clearBtn").addEventListener("click", () => {
+        ["cc_name", "cc_father", "cc_code", "cc_mobile"].forEach(id => $(id).value = "");
+        render();
+      });
+
+      async function waitImgs(h) {
+        await Promise.all(Array.from(h.querySelectorAll("img")).map(im => new Promise(r => {
+          if (im.complete) return r();
+          im.onload = im.onerror = () => r();
+        })));
+      }
+
+      $("cc_pdfBtn").addEventListener("click", async () => {
+        const btn = $("cc_pdfBtn"), orig = btn.textContent;
+        const d = data();
+        if (!d.name) { toast("نام و نام خانوادگی را وارد کنید", true); return; }
+        btn.disabled = true; btn.textContent = "در حال ساخت PDF...";
+        try {
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          const imgs = [];
+          for (const html of [frontHtml(d, true), backHtml(d, true)]) {
+            const h = document.createElement("div");
+            h.style.cssText = `position:fixed;left:-9999px;top:0;width:${CW}px;height:${CH}px;background:#fff`;
+            h.innerHTML = html;
+            document.body.appendChild(h);
+            fit(h);
+            await waitImgs(h);
+            const cv = await html2canvas(h, { scale: 3, backgroundColor: "#ffffff", useCORS: true });
+            document.body.removeChild(h);
+            imgs.push(cv.toDataURL("image/png"));
+          }
+          const { jsPDF } = window.jspdf;
+          let pdf;
+          if ($("cc_layout").value === "card") {
+            pdf = new jsPDF({ orientation: "l", unit: "mm", format: [CARD_W, CARD_H] });
+            pdf.addImage(imgs[0], "PNG", 0, 0, CARD_W, CARD_H);
+            pdf.addPage([CARD_W, CARD_H], "l");
+            pdf.addImage(imgs[1], "PNG", 0, 0, CARD_W, CARD_H);
+          } else {
+            pdf = new jsPDF({ orientation: "p", unit: "mm", format: "a4" });
+            const x = (210 - CARD_W) / 2, y1 = 40, y2 = y1 + CARD_H + 20;
+            pdf.setDrawColor(170); pdf.setLineWidth(0.15);
+            [[imgs[0], y1], [imgs[1], y2]].forEach(([im, y]) => {
+              pdf.rect(x - 0.4, y - 0.4, CARD_W + 0.8, CARD_H + 0.8);
+              pdf.addImage(im, "PNG", x, y, CARD_W, CARD_H);
+            });
+          }
+          pdf.save("temp-card-" + d.name.replace(/\s+/g, "_") + ".pdf");
+        } catch (err) {
+          toast("خطا در ساخت PDF: " + err.message, true);
+        } finally {
+          btn.disabled = false; btn.textContent = orig;
+        }
+      });
+
+      document.getElementById("tabs").addEventListener("click", e => {
+        const b = e.target.closest("button[data-tab]");
+        if (b && b.dataset.tab === "card") setTimeout(render, 0);
+      });
+      window.addEventListener("resize", () => { if ($("sec-card").classList.contains("active")) scalePrev(); });
+
+      refreshStamp();
+    })();
   </script>
 </body>
 </html>
